@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蛙注一掷 · 三人名画拍卖</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap">
+<style>
+:root{
+  --bg:#0d1310; --bg2:#131c17; --panel:#18241d; --panel2:#1e2d24;
+  --line:#2e4236; --green:#A9E34B; --green2:#37B24D; --lime:#D6F76B;
+  --red:#FF6B35; --ink:#E9F1E6; --dim:#8DA396; --paper:#F3EFE4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:
+    radial-gradient(1100px 620px at 15% -10%, rgba(55,178,77,.16), transparent 60%),
+    radial-gradient(900px 520px at 92% 6%, rgba(169,227,75,.10), transparent 62%),
+    linear-gradient(180deg,#0d1310 0%,#101713 55%,#0b100d 100%);
+  color:var(--ink);
+  font-family:'Noto Sans SC',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+
+/* ===== top bar ===== */
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:38px;height:38px;flex:0 0 auto}
+.brand h1{font-family:'Noto Serif SC',serif;font-size:22px;letter-spacing:2px;font-weight:900;line-height:1}
+.brand small{display:block;font-family:'Noto Sans SC';font-size:11px;letter-spacing:3px;color:var(--dim);font-weight:400;margin-top:4px}
+.meta{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;color:var(--dim);white-space:nowrap}
+.chip b{color:var(--green);font-weight:700}
+.chip.round{background:rgba(169,227,75,.1);border-color:rgba(169,227,75,.35);color:var(--lime)}
+
+/* ===== buttons ===== */
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.btn{padding:11px 20px;border-radius:11px;font-size:14px;font-weight:700;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);transition:.16s;letter-spacing:.4px}
+.btn:hover{transform:translateY(-1px);border-color:var(--green2)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.32;cursor:not-allowed;transform:none}
+.btn.primary{background:linear-gradient(135deg,var(--green2),#4AC95E);color:#08150c;border-color:transparent;
+  box-shadow:0 6px 18px -8px rgba(55,178,77,.9)}
+.btn.danger{background:linear-gradient(135deg,#C24B22,var(--red));color:#160803;border-color:transparent}
+.btn.ghost{background:transparent}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:9px}
+.btn.wide{width:100%}
+
+/* ===== start screen ===== */
+.start{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;margin-top:26px}
+@media(max-width:860px){.start{grid-template-columns:1fr}}
+.hero{background:linear-gradient(160deg,rgba(30,45,36,.9),rgba(18,26,21,.9));border:1px solid var(--line);
+  border-radius:20px;padding:26px 24px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(169,227,75,.16),transparent 70%)}
+.hero h2{font-family:'Noto Serif SC',serif;font-size:30px;font-weight:900;letter-spacing:2px;line-height:1.3}
+.hero p{color:var(--dim);line-height:1.9;font-size:14px;margin-top:12px}
+.hero .lead{color:var(--ink);font-size:14.5px;line-height:1.9}
+.rules{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 22px;max-height:64vh;overflow:auto}
+.rules h3{font-size:14px;color:var(--green);letter-spacing:2px;margin-bottom:12px;font-weight:700}
+.rules h4{font-size:13.5px;color:var(--lime);margin:16px 0 7px;font-weight:700}
+.rules p,.rules li{font-size:13px;line-height:1.85;color:#BFCFC4}
+.rules ul{padding-left:17px;margin:4px 0}
+.rules b{color:var(--ink)}
+.rules .note{margin-top:14px;padding:10px 12px;background:rgba(255,107,53,.09);border-left:3px solid var(--red);
+  border-radius:6px;font-size:12px;color:#E5B8A6;line-height:1.75}
+.setup{margin-top:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.flow{display:flex;gap:9px;margin-top:22px;flex-wrap:wrap}
+.flow .st{flex:1;min-width:112px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+.flow .st .i{font-size:9.5px;letter-spacing:2.5px;color:var(--green);font-weight:700}
+.flow .st .n{font-size:12.5px;margin-top:6px;line-height:1.65;color:#CBDACD}
+.pick{display:flex;gap:6px}
+.pick button{padding:9px 16px;border-radius:9px;font-size:13px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+.pick button.on{background:rgba(169,227,75,.15);border-color:var(--green);color:var(--lime)}
+
+/* ===== table ===== */
+.table{margin-top:22px;display:grid;grid-template-columns:1fr;gap:18px}
+.stage{background:linear-gradient(170deg,rgba(30,45,36,.75),rgba(16,23,19,.9));border:1px solid var(--line);
+  border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 8px);pointer-events:none}
+.stagehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;position:relative}
+.tag{font-size:11px;letter-spacing:2px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+.tag.act{color:var(--lime);border-color:rgba(169,227,75,.4);background:rgba(169,227,75,.08)}
+
+/* stage grid */
+.stagegrid{display:grid;grid-template-columns:188px 1fr 188px;gap:18px;align-items:center;position:relative}
+@media(max-width:900px){.stagegrid{grid-template-columns:1fr}.stagegrid>.pane{display:none}}
+.pane{background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:13px;padding:13px 14px}
+.pane .ph{font-size:10px;letter-spacing:2.5px;color:var(--green);margin-bottom:8px;font-weight:700}
+.pane .pt{font-size:12px;line-height:1.85;color:#B7C9BC}
+.pane .pt b{color:var(--lime)}
+.pane .kv{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);padding:5px 0;border-bottom:1px dashed rgba(46,66,54,.65)}
+.pane .kv:last-child{border:none}
+.pane .kv b{color:var(--ink);font-weight:700}
+
+.cardrow{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;perspective:1400px}
+.art{
+  width:258px;border-radius:14px;overflow:hidden;position:relative;
+  border:1px solid rgba(255,255,255,.14);background:#0b1210;
+  box-shadow:0 26px 54px -28px rgba(0,0,0,.96), 0 0 0 7px rgba(243,239,228,.05);
+  transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.art .canvas{height:300px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art .canvas::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at 50% 47%, rgba(0,0,0,.46), rgba(0,0,0,.14) 56%, rgba(0,0,0,.34))}
+.art .frog{width:136px;height:136px;position:relative;z-index:3;
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(255,255,255,.28))}
+.art .frame{position:absolute;inset:8px;border:3px solid rgba(243,239,228,.55);border-radius:5px;z-index:4;pointer-events:none}
+.art .label{background:var(--paper);color:#1b2118;padding:9px 11px 11px}
+.art .label .n{font-family:'Noto Serif SC',serif;font-weight:900;font-size:15px;letter-spacing:1px;line-height:1.25}
+.art .label .s{font-size:10.5px;color:#6d7a63;margin-top:3px;letter-spacing:1.5px}
+.art .seal{position:absolute;right:10px;bottom:10px;z-index:6;width:34px;height:34px;border-radius:50%;
+  border:1.5px solid rgba(200,60,40,.75);color:rgba(200,60,40,.95);font-size:9px;
+  display:flex;align-items:center;justify-content:center;font-weight:900;transform:rotate(-12deg);
+  font-family:'Noto Serif SC',serif;letter-spacing:0}
+.art.flip{animation:flipIn .62s cubic-bezier(.3,1.4,.4,1) both}
+@keyframes flipIn{0%{transform:rotateY(0deg) scale(.96)}45%{transform:rotateY(95deg) scale(.94)}100%{transform:rotateY(180deg) scale(1)}}
+
+/* series art backgrounds */
+.s0{background:linear-gradient(160deg,#3a2f22,#5c4a30 45%,#2a2118)}
+.s1{background:linear-gradient(160deg,#0f2544,#2a4b7c 50%,#12283f)}
+.s2{background:linear-gradient(160deg,#5c1f16,#a8452a 50%,#3d140e)}
+.s3{background:linear-gradient(160deg,#2b2338,#4a3a63 50%,#1d1726)}
+.s4{background:linear-gradient(160deg,#128a3f,#c8e63c 48%,#0b6b30)}
+.s5{background:linear-gradient(160deg,#e9e2cf,#c9d6c1 50%,#9aa892)}
+.s0::after,.s1::after,.s2::after,.s3::after,.s4::after,.s5::after{
+  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.55;
+  background:radial-gradient(120% 80% at 30% 20%,rgba(255,255,255,.16),transparent 55%),
+             radial-gradient(90% 70% at 80% 90%,rgba(0,0,0,.35),transparent 60%);
+}
+
+/* clue box */
+.clue{margin-top:18px;background:rgba(243,239,228,.055);border:1px dashed rgba(169,227,75,.34);
+  border-radius:12px;padding:13px 15px;position:relative}
+.clue .k{font-size:10.5px;letter-spacing:3px;color:var(--green);margin-bottom:6px;font-weight:700}
+.clue .t{font-size:14px;line-height:1.75;color:#DCE8D8;font-family:'Noto Serif SC',serif}
+.clue .hint{font-size:11.5px;color:var(--dim);margin-top:6px}
+.clue.neg{border-color:rgba(255,107,53,.4);background:rgba(255,107,53,.07)}
+.clue.neg .k{color:var(--red)}
+.clue.neu{border-color:rgba(141,163,150,.4);background:rgba(141,163,150,.06)}
+.clue.neu .k{color:var(--dim)}
+
+/* bid area */
+.bidarea{margin-top:20px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cashstrip{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);margin-bottom:13px;
+  padding-bottom:11px;border-bottom:1px dashed rgba(46,66,54,.6)}
+.cashstrip b{color:var(--ink);font-weight:700;font-size:12.5px}
+.cashstrip span.auc{color:var(--lime)}
+.cashstrip span.auc b{color:var(--lime)}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.price .lab{font-size:12px;color:var(--dim);letter-spacing:2px}
+.price .val{font-size:38px;font-weight:900;font-family:'Noto Serif SC',serif;color:var(--lime);line-height:1;
+  text-shadow:0 0 22px rgba(169,227,75,.35)}
+.price .unit{font-size:14px;color:var(--dim);font-weight:400}
+.price .who{margin-left:auto;font-size:12.5px;color:var(--dim)}
+.price .who b{color:var(--green)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.sealedgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:620px){.sealedgrid{grid-template-columns:1fr}}
+.sealcard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.sealcard .nm{font-size:12.5px;color:var(--dim);margin-bottom:8px}
+.sealcard input{width:100%;background:#0c1511;border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;color:var(--lime);font-size:17px;font-weight:700;font-family:'Noto Serif SC',serif;text-align:center;
+  letter-spacing:2px}
+.sealcard input:focus{outline:none;border-color:var(--green2)}
+
+/* result */
+.result{text-align:center;padding:8px 0}
+.result .verdict{font-family:'Noto Serif SC',serif;font-size:30px;font-weight:900;letter-spacing:3px;margin:10px 0 6px}
+.result .verdict.real{color:var(--green)}
+.result .verdict.fake{color:var(--red)}
+.result .verdict.mix{color:#E8B04B}
+.result .sub{font-size:13.5px;color:var(--dim);line-height:1.9}
+.result .big{font-size:16px;color:var(--ink);margin-top:10px;font-weight:700}
+.stamp{display:inline-block;border:3px solid currentColor;border-radius:8px;padding:6px 16px;
+  font-family:'Noto Serif SC',serif;font-size:20px;font-weight:900;letter-spacing:4px;transform:rotate(-5deg);
+  opacity:.92;animation:stampIn .4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampIn{0%{transform:rotate(-5deg) scale(2.2);opacity:0}100%{transform:rotate(-5deg) scale(1);opacity:.92}}
+
+/* players */
+.players{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.players{grid-template-columns:1fr}}
+.pcard{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:16px;padding:15px;position:relative;transition:.2s}
+.pcard.turn{border-color:var(--green);box-shadow:0 0 0 1px rgba(169,227,75,.35),0 14px 34px -22px rgba(169,227,75,.7)}
+.pcard .top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.pcard .dot{width:9px;height:9px;border-radius:50%;background:var(--green2)}
+.pcard.p1 .dot{background:#4FA8FF}.pcard.p2 .dot{background:#FF9F45}
+.pcard .nm{font-weight:700;font-size:14px;letter-spacing:1px}
+.pcard .badge{margin-left:auto;font-size:10px;color:var(--lime);background:rgba(169,227,75,.12);
+  border:1px solid rgba(169,227,75,.3);border-radius:5px;padding:2px 7px;letter-spacing:1px}
+.pcard .cash{font-family:'Noto Serif SC',serif;font-size:26px;font-weight:900;color:var(--ink);line-height:1}
+.pcard .cash span{font-size:12px;color:var(--dim);font-weight:400;margin-left:4px}
+.pcard .stats{display:flex;gap:12px;margin-top:9px;font-size:11.5px;color:var(--dim);flex-wrap:wrap}
+.pcard .stats b{color:var(--green);font-weight:700}
+.pcard .coll{margin-top:11px;display:flex;gap:5px;flex-wrap:wrap;min-height:20px}
+.mini{width:20px;height:26px;border-radius:3px;border:1px solid rgba(255,255,255,.18);position:relative}
+.mini.fake::after{content:"";position:absolute;inset:0;background:rgba(255,107,53,.55)}
+.mini.allin{box-shadow:0 0 0 2px var(--lime)}
+.emptytip{font-size:11px;color:#5f7266}
+
+/* log */
+.log{margin-top:16px;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+  max-height:150px;overflow:auto}
+.log .ln{font-size:12.5px;color:#A9BAAC;line-height:1.85;padding:2px 0;border-bottom:1px dashed rgba(46,66,54,.5)}
+.log .ln:last-child{border:none}
+.log .ln b{color:var(--green)}
+.log .ln.bad b{color:var(--red)}
+
+/* over */
+.over{text-align:center;padding:26px 0}
+.over h2{font-family:'Noto Serif SC',serif;font-size:34px;font-weight:900;letter-spacing:4px;color:var(--lime)}
+.rank{margin-top:22px;display:flex;flex-direction:column;gap:10px;max-width:620px;margin-left:auto;margin-right:auto}
+.rank .row{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:13px 16px;text-align:left}
+.rank .row.win{border-color:var(--green);background:rgba(169,227,75,.08)}
+.rank .no{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:900;color:var(--dim);width:26px}
+.rank .row.win .no{color:var(--green)}
+.rank .nm{font-weight:700;font-size:15px;flex:0 0 90px}
+.rank .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.rank .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--green2),var(--lime))}
+.rank .sc{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:900;color:var(--lime);width:100px;text-align:right}
+
+.footer{margin-top:26px;text-align:center;font-size:11.5px;color:#4d5f53;line-height:1.9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<svg class="sr" aria-hidden="true"><defs>
+<g id="frogface">
+  <ellipse cx="50" cy="58" rx="40" ry="34" fill="#8FD44A"/>
+  <ellipse cx="50" cy="58" rx="40" ry="34" fill="none" stroke="#3B6B22" stroke-width="2.4"/>
+  <circle cx="34" cy="36" r="15" fill="#8FD44A" stroke="#3B6B22" stroke-width="2.4"/>
+  <circle cx="66" cy="34" r="17" fill="#8FD44A" stroke="#3B6B22" stroke-width="2.4"/>
+  <circle cx="34" cy="37" r="7.6" fill="#101B0D"/><circle cx="68" cy="34" r="9.4" fill="#101B0D"/>
+  <circle cx="31.4" cy="34" r="2.6" fill="#fff" opacity=".9"/><circle cx="64.6" cy="30.6" r="3.2" fill="#fff" opacity=".9"/>
+  <path d="M30 68 Q50 82 72 66" fill="none" stroke="#2B4E17" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="22" cy="60" r="4" fill="#F2836B" opacity=".55"/><circle cx="78" cy="58" r="3.6" fill="#F2836B" opacity=".55"/>
+</g>
+</defs></svg>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 100 100"><use href="#frogface"/></svg>
+      <div>
+        <h1>蛙注一掷</h1>
+        <small>GIGI FROG · 名画拍卖 · 复原版</small>
+      </div>
+    </div>
+    <div class="meta" id="meta"></div>
+  </div>
+  <div id="app"></div>
+  <div class="footer">
+    基于公开机制复原的同人版 · 非官方产品 · 仅供朋友间娱乐<br>
+    线索是真假的有噪声信号，请自己做贝叶斯更新
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   数据
+   ============================================================ */
+const SERIES = ['古典馆','后印象馆','表现馆','现代馆','波普馆','东方馆'];
+
+const PAINTINGS = [
+  {t:'蛙娜丽莎',      s:0, o:'蒙娜丽莎'},
+  {t:'戴珍珠耳环的蛙', s:0, o:'维米尔'},
+  {t:'维纳蛙的诞生',   s:0, o:'波提切利'},
+  {t:'星蛙夜',        s:1, o:'梵高'},
+  {t:'向日葵蛙',      s:1, o:'梵高'},
+  {t:'麦田上的鸦蛙',   s:1, o:'梵高'},
+  {t:'呐蛙',          s:2, o:'蒙克'},
+  {t:'吻蛙',          s:2, o:'克里姆特'},
+  {t:'蛙与死神',      s:2, o:'席勒'},
+  {t:'记忆的蛙',      s:3, o:'达利'},
+  {t:'格尔尼蛙',      s:3, o:'毕加索'},
+  {t:'亚维农的蛙',     s:3, o:'毕加索'},
+  {t:'玛丽莲蛙',      s:4, o:'沃霍尔'},
+  {t:'罐头蛙汤',      s:4, o:'沃霍尔'},
+  {t:'爆炸蛙',        s:4, o:'利希滕斯坦'},
+  {t:'清明上河蛙',     s:5, o:'张择端'},
+  {t:'千里江山蛙',     s:5, o:'王希孟'},
+  {t:'富春山居蛙',     s:5, o:'黄公望'}
+];
+
+const CLUE_POS = [
+  {t:'画框背板上留着半个世纪的虫蛀与氧化痕，木料是老件。',h:'pos'},
+  {t:'颜料断面呈天然龟裂，裂纹走向符合年代沉降。',h:'pos'},
+  {t:'签名笔锋与画家手稿高度一致，收笔有回锋。',h:'pos'},
+  {t:'画布是手工麻织，边缘毛边自然，不是工业坯布。',h:'pos'},
+  {t:'在旧年图录里查到过这幅画的著录记录。',h:'pos'},
+  {t:'紫外灯打上去，画面没有现代荧光增白剂的反应。',h:'pos'}
+];
+const CLUE_NEG = [
+  {t:'高倍镜下颜料颗粒过于均匀，像是机器研磨的现代管装颜料。',h:'neg'},
+  {t:'画框是近五年做的仿古新件，榫卯里还有新木屑。',h:'neg'},
+  {t:'签名用的是丙烯，不是油画颜料，干燥方式不对。',h:'neg'},
+  {t:'画布背面印着一串现代工厂的批次号。',h:'neg'},
+  {t:'上一手卖家的名字叫「吉蛙表哥」，听着就不太对。',h:'neg'},
+  {t:'紫外灯打上去，整幅画一块一块发蓝光。',h:'neg'}
+];
+const CLUE_NEU = [
+  {t:'右下角有一枚看不太清的收藏印章。',h:'neu'},
+  {t:'卖家坚称这是他奶奶留下的，讲得很动情。',h:'neu'},
+  {t:'画角还贴着一张褪色的价签，字迹已经糊了。',h:'neu'},
+  {t:'盒子里附了一张鉴定证书，但签发机构查不到。',h:'neu'}
+];
+
+const AUCTIONS = [
+  {k:'open',   n:'公开叫价', d:'谁都可以加价，拍卖师落槌定音'},
+  {k:'sealed', n:'秘密暗标', d:'各自把出价藏在手里，同时亮出来'},
+  {k:'fixed',  n:'一口价',   d:'拍卖师直接定价，其他人依次决定买不买'},
+  {k:'bundle', n:'一掷打包', d:'两张画捆一起拍，风险翻倍'}
+];
+
+/* ============================================================
+   状态
+   ============================================================ */
+const START_CASH = 150;
+const MIN_INC = 10;
+const BASE_PRICE = 15;
+
+let S = null;
+
+function freshDeck(){
+  // 12 真 6 假
+  const flags = [].concat(Array(12).fill(true), Array(6).fill(false));
+  for(let i=flags.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[flags[i],flags[j]]=[flags[j],flags[i]];}
+  const cards = PAINTINGS.map((p,i)=>({
+    id:i, t:p.t, s:p.s, o:p.o,
+    real: flags[i],
+    value: 35 + (Math.random()*60|0)   // 35~94 万 (真品估值)
+  }));
+  // 洗牌
+  for(let i=cards.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cards[i],cards[j]]=[cards[j],cards[i]];}
+  // 生成线索（带噪声）
+  cards.forEach(c=>{
+    const r = Math.random();
+    let pool;
+    if(c.real){
+      pool = r<0.70 ? CLUE_POS : (r<0.85 ? CLUE_NEU : CLUE_NEG);
+    } else {
+      pool = r<0.70 ? CLUE_NEG : (r<0.85 ? CLUE_NEU : CLUE_POS);
+    }
+    const pick = pool[Math.random()*pool.length|0];
+    c.clue = pick.t; c.hint = pick.h;
+  });
+  return cards;
+}
+
+function newGame(n){
+  S = {
+    n: n,
+    players: Array.from({length:n},(_,i)=>({
+      i, name:['你','左手边','对面','右手边'][i] || ('玩家'+(i+1)),
+      cash: START_CASH, coll: [], allin: false, zero: 0
+    })),
+    deck: freshDeck(),
+    round: 0,
+    rounds: n*3,
+    auc: 0,
+    used: {},              // 已用过的拍卖方式计数
+    phase: 'bid',
+    log: [],
+    cur: null
+  };
+  nextRound(true);
+}
+
+function log(txt, bad){
+  S.log.unshift({t:txt, bad:!!bad});
+  if(S.log.length>40) S.log.pop();
+}
+
+function nextRound(first){
+  if(S.round >= S.rounds){ S.phase='over'; render(); return; }
+  S.round++;
+  S.auc = (S.round-1) % S.n;
+  if(S.deck.length === 0) S.deck = freshDeck();
+  S.phase = 'choose';
+  S.cur = null;
+  log(`第 ${S.round} 回合 · ${S.players[S.auc].name} 执槌`);
+  render();
+}
+
+function drawCard(){
+  if(S.deck.length === 0) S.deck = freshDeck();
+  return S.deck.pop();
+}
+
+function chooseMethod(k){
+  S.used[k] = (S.used[k]||0) + 1;
+  const c = drawCard();
+  const cards = (k==='bundle') ? [c, drawCard()] : [c];
+  if(k==='bundle' && cards[1].id === cards[0].id) cards.pop();
+  S.cur = {
+    method: k,
+    cards: cards,
+    price: 0,
+    leader: null,        // player index
+    sealed: {},
+    fixedPrice: null,
+    fixedCursor: null,
+    passed: [],
+    allinChoice: null,
+    winner: null,
+    paid: 0,
+    results: []
+  };
+  S.phase = 'bid';
+  if(k==='sealed'){ S.players.forEach(p=>S.cur.sealed[p.i] = null); }
+  if(k==='open' || k==='bundle'){ S.cur.price = BASE_PRICE; S.cur.leader = null; }
+  if(k==='fixed'){ S.cur.fixedPrice = null; S.cur.fixedCursor = 0; }
+  log(`${S.players[S.auc].name} 选了「${AUCTIONS.find(a=>a.k===k).n}」`);
+  render();
+}
+
+/* ============================================================
+   结算
+   ============================================================ */
+function settlement(){
+  const c = S.cur;
+  const w = c.winner;
+  if(w === null || w === undefined){
+    // 流拍 → 拍卖师按起拍价强制收下
+    const buyer = S.auc;
+    const price = (c.method==='fixed' && c.fixedPrice!=null) ? c.fixedPrice : BASE_PRICE;
+    const pay = Math.min(price, S.players[buyer].cash);
+    S.players[buyer].cash -= pay;
+    c.cards.forEach(card=> S.players[buyer].coll.push({...card, paid:0, allin:false}));
+    c.paid = pay; c.winner = buyer;
+    log(`无人应价，${S.players[buyer].name} 按起拍价 ${pay} 万收下`, false);
+  } else {
+    const p = S.players[w];
+    const pay = Math.min(c.price, p.cash);
+    p.cash -= pay;
+    const useAllIn = !!c.allinChoice;
+    if(useAllIn){ p.allin = true; p.allinUsed = true; }
+    c.cards.forEach(card=> p.coll.push({...card, paid: Math.round(pay/c.cards.length), allin: useAllIn}));
+    c.paid = pay;
+    if(useAllIn){
+      log(`${p.name} 蛙注一掷！押这两张是 ${c.cards.length>1?'真品':'真品'}`, false);
+    }
+  }
+  // 蛙注惩罚（假货额外扣 30 万）
+  if(c.allinChoice && c.winner!==null){
+    const fakes = c.cards.filter(x=>!x.real).length;
+    if(fakes>0){
+      const pen = 30 * fakes;
+      const p = S.players[c.winner];
+      p.cash -= pen;
+      p.zero += pen;
+      log(`蛙注失手，${p.name} 额外赔付 ${pen} 万`, true);
+    }
+  }
+  c.results = c.cards.map(card=>{
+    let v = card.real ? card.value : 0;
+    if(card.real && c.allinChoice) v *= 2;
+    return {card, v};
+  });
+  S.phase = 'result';
+  render();
+}
+
+function roundUp(){
+  S.cur = null;
+  nextRound();
+}
+
+/* ============================================================
+   计分
+   ============================================================ */
+function collValue(p){
+  let total = 0, bonus = 0;
+  p.coll.forEach(c=>{ if(c.real){ total += c.value * (c.allin?2:1); } });
+  const reals = p.coll.filter(c=>c.real).length;
+  if(reals >= 5) bonus = Math.round(total*0.20);
+  else if(reals >= 3) bonus = Math.round(total*0.10);
+  return {total, bonus, reals};
+}
+
+function scoreOf(p){
+  const cv = collValue(p);
+  return {cash: p.cash, art: cv.total, bonus: cv.bonus, total: p.cash + cv.total + cv.bonus};
+}
+
+/* ============================================================
+   渲染
+   ============================================================ */
+const app = document.getElementById('app');
+const meta = document.getElementById('meta');
+
+function money(v){ return Number.isInteger(v) ? v : v.toFixed(1); }
+
+function frogSVG(){
+  return `<svg class="frog" viewBox="0 0 100 100"><use href="#frogface"/></svg>`;
+}
+
+function artCard(card, revealed, extraClass){
+  const cls = `art ${extraClass||''}`;
+  const seal = revealed
+    ? `<div class="seal" style="color:${card.real?'rgba(40,150,60,.95)':'rgba(200,60,40,.95)'};border-color:${card.real?'rgba(40,150,60,.75)':'rgba(200,60,40,.75)'}">${card.real?'真':'赝'}</div>`
+    : '';
+  return `<div class="${cls}">
+    <div class="canvas s${card.s}">
+      <div class="frame"></div>
+      ${frogSVG()}
+      ${seal}
+    </div>
+    <div class="label">
+      <div class="n">${card.t}</div>
+      <div class="s">${SERIES[card.s]} · 仿 ${card.o}</div>
+    </div>
+  </div>`;
+}
+
+function cashStrip(){
+  return `<div class="cashstrip">${S.players.map(p=>
+    `<span class="${p.i===S.auc?'auc':''}">${p.name} <b>${money(p.cash)}</b> 万${p.i===S.auc?' · 执槌':''}</span>`
+  ).join('')}</div>`;
+}
+
+function stageInner(cards, revealed){
+  const c = S.cur;
+  const a = AUCTIONS.find(x=>x.k===c.method) || {n:'—',d:''};
+  const auc = S.players[S.auc];
+  return `<div class="stagegrid">
+    <div class="pane">
+      <div class="ph">本轮玩法</div>
+      <div class="pt"><b>${a.n}</b><br>${a.d}</div>
+    </div>
+    <div class="cardrow">${cards.map(card=>artCard(card,revealed, revealed?'flip':'')).join('')}</div>
+    <div class="pane">
+      <div class="ph">场况</div>
+      <div class="kv"><span>执槌</span><b>${auc.name}</b></div>
+      <div class="kv"><span>系列</span><b>${SERIES[cards[0].s]}</b></div>
+      <div class="kv"><span>张数</span><b>${cards.length} 张</b></div>
+      <div class="kv"><span>牌堆</span><b>${S.deck.length} 张</b></div>
+    </div>
+  </div>`;
+}
+
+function topMeta(){
+  if(!S){ meta.innerHTML=''; return; }
+  const cur = S.players[S.auc];
+  meta.innerHTML = `
+    <div class="chip round">第 <b>${Math.min(S.round,S.rounds)}</b> / ${S.rounds} 回合</div>
+    <div class="chip">执槌：<b>${cur.name}</b></div>
+    <div class="chip">牌堆 <b>${S.deck.length}</b> 张</div>
+    ${S.phase!=='over' ? `<button class="btn sm ghost" onclick="restart()">重开</button>` : ''}
+  `;
+}
+
+function playersPanel(){
+  return `<div class="players">${S.players.map(p=>{
+    const cv = collValue(p);
+    const isTurn = (S.phase!=='over' && S.auc===p.i);
+    const badges = [];
+    if(isTurn) badges.push('执槌');
+    if(p.allin) badges.push('已蛙注');
+    return `<div class="pcard p${p.i} ${isTurn?'turn':''}">
+      <div class="top"><span class="dot"></span><span class="nm">${p.name}</span>
+        ${badges.length?`<span class="badge">${badges.join(' · ')}</span>`:''}</div>
+      <div class="cash">${money(p.cash)}<span>万</span></div>
+      <div class="stats">
+        <span>藏品 <b>${p.coll.length}</b></span>
+        <span>真迹 <b>${p.coll.filter(c=>c.real).length}</b></span>
+        <span>画值 <b>${cv.total+cv.bonus}</b></span>
+        ${p.zero?`<span style="color:#C4633F">罚 <b style="color:#FF6B35">${p.zero}</b></span>`:''}
+      </div>
+      <div class="coll">
+        ${p.coll.length? p.coll.map(c=>`<div class="mini s${c.s} ${c.real?'':'fake'} ${c.allin?'allin':''}" title="${c.t}"></div>`).join('') : '<span class="emptytip">还没有藏品</span>'}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function logPanel(){
+  if(!S.log.length) return '';
+  return `<div class="log">${S.log.slice(0,12).map(l=>`<div class="ln ${l.bad?'bad':''}">${l.t}</div>`).join('')}</div>`;
+}
+
+/* ---------- 开始页 ---------- */
+let pickN = 3;
+function renderStart(){
+  app.innerHTML = `
+  <div class="start">
+    <div>
+      <div class="hero">
+        <h2>蛙注一掷</h2>
+        <p class="lead">外星吉蛙迫降地球，把十八幅世界名画全换成了自己的脸，然后开了一场拍卖会。</p>
+        <p>你能看到的只有画名和一条鉴定线索——真假在牌背。落槌之后才会翻牌，所以每一次举牌，都是在为「我相信这是真的」付费。</p>
+        <div class="setup">
+          <span style="font-size:13px;color:var(--dim)">玩家人数</span>
+          <div class="pick" id="pick">
+            ${[2,3,4].map(n=>`<button class="${n===pickN?'on':''}" onclick="setN(${n})">${n} 人</button>`).join('')}
+          </div>
+          <button class="btn primary" onclick="startGame()">开局</button>
+        </div>
+        <div class="flow">
+          <div class="st"><div class="i">01</div><div class="n">抽一张蛙版名画，只给你一条线索</div></div>
+          <div class="st"><div class="i">02</div><div class="n">执槌者挑一种拍卖方式</div></div>
+          <div class="st"><div class="i">03</div><div class="n">所有人竞价，落槌定音</div></div>
+          <div class="st"><div class="i">04</div><div class="n">翻牌见真假，赝品直接归零</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rules">
+      <h3>规则 · 复原版</h3>
+      <p>这是按 <b>《蛙注一掷》</b> 公开的机制复原的一版可玩规则：十八张吉蛙名画、真假藏在牌背后、四种拍卖方式来回换、每人一次押注加倍。官方原版说明书没有公开，所以细节以这里为准。</p>
+
+      <h4>1 · 目标</h4>
+      <p>每人开局 <b>${START_CASH} 万现金</b>，终局时比 <b>现金 + 手上真迹的估值</b>，最高者获胜。赝品值 0，钱花出去就回不来了。</p>
+
+      <h4>2 · 每回合怎么走</h4>
+      <ul>
+        <li>当前执槌的玩家从牌堆抽 1 张画，场上只显示<b>画名 + 一条鉴定线索</b>。</li>
+        <li>执槌者选一种拍卖方式，开始竞价。</li>
+        <li>成交后翻牌：真品按估值入账，赝品直接归零。</li>
+        <li>3 人局每人执槌 3 次，共 9 个回合。</li>
+      </ul>
+
+      <h4>3 · 四种拍卖方式</h4>
+      <ul>
+        <li><b>公开叫价</b>：${BASE_PRICE} 万起，任何玩家每次加 ${MIN_INC} 万，执槌者随时落槌。</li>
+        <li><b>秘密暗标</b>：所有人同时写一个数，一起亮牌，最高者付钱；并列时执槌者赢。</li>
+        <li><b>一口价</b>：执槌者直接标价，其他人按顺序决定买或不买，第一个点头的成交。</li>
+        <li><b>一掷打包</b>：一次抽两张捆在一起拍，两张都算一个人的，风险翻倍。</li>
+      </ul>
+
+      <h4>4 · 蛙注一掷（每人一次）</h4>
+      <p>成交之后、翻牌之前，赢家可以宣布「蛙注」：<b>赌这批画是真品</b>。押对了，估值直接 ×2；押错了，每张赝品额外罚 30 万。用在最确定的那一手，或者用在最上头的那一手。</p>
+
+      <h4>5 · 线索怎么用</h4>
+      <p>线索和真假相关，但<b>会骗人</b>：它大概七成准，剩下三成是噪声或反话。看到「画框是新做的」不一定假，看到「查到著录」也不一定真——你要做的是把线索和你对执槌者的判断合在一起，估一个价。</p>
+
+      <h4>6 · 审美积累</h4>
+      <p>手上真迹攒够 <b>3 件</b>，整体画值 +10%；攒到 <b>5 件</b>，+20%。所以到了后期，多留一张真迹往往比多留十几万现金更值。</p>
+
+      <div class="note">流拍规则：如果全场没人应价，执槌者按起拍价强收这幅画（一口价流拍则按自己标的价收），真假自担——执槌是有风险的。</div>
+    </div>
+  </div>`;
+}
+function setN(n){ pickN = n; renderStart(); }
+function startGame(){ newGame(pickN); }
+function restart(){ if(confirm('确定重开一局？')){ S=null; renderStart(); } }
+
+/* ---------- 选拍卖方式 ---------- */
+function renderChoose(){
+  const auc = S.players[S.auc];
+  const avail = AUCTIONS.filter(a=>!(S.used[a.k] >= S.n));
+  app.innerHTML = `
+  <div class="table">
+    <div class="stage">
+      <div class="stagehead">
+        <span class="tag act">第 ${S.round} 回合</span>
+        <span class="tag">执槌：${auc.name}</span>
+        <span class="tag">牌堆 ${S.deck.length} 张</span>
+      </div>
+      <div style="text-align:center;padding:16px 0 6px">
+        <div style="font-family:'Noto Serif SC',serif;font-size:26px;font-weight:900;letter-spacing:2px;color:var(--lime)">
+          ${auc.name}，选一种拍卖方式
+        </div>
+        <div style="font-size:13px;color:var(--dim);margin-top:8px">每种方式全场最多用 ${S.n} 次，用过的会锁上</div>
+      </div>
+      <div class="actions" style="justify-content:center;margin-top:18px">
+        ${AUCTIONS.map(a=>{
+          const left = S.n - (S.used[a.k]||0);
+          return `<button class="btn ${left>0?'primary':''}" ${left>0?'':'disabled'} onclick="chooseMethod('${a.k}')" style="min-width:170px;text-align:left">
+            <div style="font-size:14.5px">${a.n}</div>
+            <div style="font-size:11px;font-weight:400;opacity:.75;margin-top:3px">${a.d}</div>
+            <div style="font-size:10.5px;font-weight:400;opacity:.6;margin-top:4px">剩 ${Math.max(left,0)} 次</div>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+    ${playersPanel()}
+    ${logPanel()}
+  </div>`;
+}
+
+/* ---------- 竞价 ---------- */
+function renderBid(){
+  const c = S.cur, auc = S.players[S.auc];
+  const hidden = c.method==='sealed' || c.method==='fixed' ? '' : '';
+  let body = '';
+
+  if(c.method==='open' || c.method==='bundle'){
+    body = `
+      <div class="price">
+        <span class="lab">当前价</span>
+        <span class="val">${c.price}</span><span class="unit">万</span>
+        <span class="who">${c.leader===null?'还没有人出价':`最高：<b>${S.players[c.leader].name}</b>`}</span>
+      </div>
+      <div class="actions">
+        ${S.players.map(p=>`<button class="btn" onclick="bidUp(${p.i})" ${c.leader===p.i?'disabled':''}>
+          ${p.name} 加 ${MIN_INC} 万 → ${c.price+MIN_INC}
+        </button>`).join('')}
+        <button class="btn danger" onclick="hammer()" ${c.leader===null?'disabled':''}>落槌成交</button>
+        <button class="btn ghost sm" onclick="noBid()" ${c.leader!==null?'disabled':''}>全场无人应价</button>
+      </div>`;
+  }
+
+  if(c.method==='sealed'){
+    body = `
+      <div class="price">
+        <span class="lab">暗标</span>
+        <span class="val">?</span><span class="unit">万</span>
+        <span class="who">各自填一个数，0 = 放弃</span>
+      </div>
+      <div class="sealedgrid">
+        ${S.players.map(p=>`<div class="sealcard">
+          <div class="nm">${p.name} <span style="color:#5f7266">· 现金 ${money(p.cash)} 万</span></div>
+          <input type="text" inputmode="numeric" id="seal_${p.i}" placeholder="出价" ${c.sealed[p.i]!==null?'disabled':''}
+            value="${c.sealed[p.i]!==null?c.sealed[p.i]:''}">
+        </div>`).join('')}
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <button class="btn primary wide" onclick="revealSealed()">同时揭标</button>
+      </div>`;
+  }
+
+  if(c.method==='fixed'){
+    if(c.fixedPrice === null){
+      body = `
+        <div class="price">
+          <span class="lab">一口价</span>
+          <span class="val">—</span>
+          <span class="who">由 ${auc.name} 定价，其他人依次决定</span>
+        </div>
+        <div class="sealedgrid" style="grid-template-columns:1fr">
+          <div class="sealcard">
+            <div class="nm">${auc.name} 的标价（万）</div>
+            <input type="text" inputmode="numeric" id="fixprice" placeholder="例如 25">
+          </div>
+        </div>
+        <div class="actions" style="margin-top:14px">
+          <button class="btn primary wide" onclick="setFixed()">挂出这个价</button>
+        </div>`;
+    } else {
+      const order = [];
+      for(let k=1;k<S.n;k++) order.push((S.auc+k)%S.n);
+      const who = order[c.fixedCursor];
+      body = `
+        <div class="price">
+          <span class="lab">一口价</span>
+          <span class="val">${c.fixedPrice}</span><span class="unit">万</span>
+          <span class="who">${who===undefined?'':'轮到 <b>'+S.players[who].name+'</b>'}</span>
+        </div>
+        ${who===undefined
+          ? `<div class="actions"><button class="btn ghost" onclick="fixedNoSale()">全场都没要，流拍</button></div>`
+          : `<div class="actions">
+              <button class="btn primary" onclick="fixedTake(${who})">${S.players[who].name} 买下（${c.fixedPrice} 万）</button>
+              <button class="btn" onclick="fixedPass()">${S.players[who].name} 不要</button>
+             </div>`}`;
+    }
+  }
+
+  app.innerHTML = `
+  <div class="table">
+    <div class="stage">
+      <div class="stagehead">
+        <span class="tag act">第 ${S.round} 回合</span>
+        <span class="tag">${AUCTIONS.find(a=>a.k===c.method).n}</span>
+        <span class="tag">执槌：${auc.name}</span>
+      </div>
+      ${stageInner(c.cards, false)}
+      <div class="clue ${c.cards[0].hint}">
+        <div class="k">鉴定线索</div>
+        <div class="t">「${c.cards[0].clue}」</div>
+        <div class="hint">线索大约七成准，剩下三成是噪声。别把它当答案。</div>
+      </div>
+      <div class="bidarea">${cashStrip()}${body}</div>
+    </div>
+    ${playersPanel()}
+    ${logPanel()}
+  </div>`;
+}
+
+function bidUp(i){
+  const c = S.cur;
+  if(c.method!=='open' && c.method!=='bundle') return;
+  if(c.price + MIN_INC > S.players[i].cash){ alert(`${S.players[i].name} 的现金不够了`); return; }
+  c.price += MIN_INC;
+  c.leader = i;
+  render();
+}
+
+function hammer(){
+  const c = S.cur;
+  if(c.leader===null) return;
+  c.winner = c.leader;
+  askAllIn();
+}
+
+function noBid(){
+  const c = S.cur;
+  c.winner = null;
+  askAllIn();
+}
+
+function revealSealed(){
+  const c = S.cur;
+  const bids = [];
+  S.players.forEach(p=>{
+    const el = document.getElementById('seal_'+p.i);
+    let v = parseInt((el.value||'0').replace(/[^\d]/g,''),10);
+    if(isNaN(v)) v = 0;
+    if(v > p.cash){ v = 0; log(`${p.name} 暗标超出自己的现金，视为放弃`); }
+    c.sealed[p.i] = v;
+    bids.push({i:p.i, v:v});
+  });
+  let max = -1, winners = [];
+  bids.forEach(b=>{
+    if(b.v > max){ max = b.v; winners = [b.i]; }
+    else if(b.v === max){ winners.push(b.i); }
+  });
+  if(max <= 0){ c.winner = null; c.price = 0; }
+  else {
+    const w = winners.includes(S.auc) ? S.auc : winners[0];
+    c.winner = w; c.price = max;
+    log(`${S.players[w].name} 以 ${max} 万暗标拿下`);
+  }
+  askAllIn();
+}
+
+function setFixed(){
+  const el = document.getElementById('fixprice');
+  let v = parseInt((el.value||'0').replace(/[^\d]/g,''),10);
+  if(isNaN(v) || v <= 0){ alert('先填一个正整数标价'); return; }
+  if(v > S.players[S.auc].cash){ alert('标价不能超过你自己手上的现金'); return; }
+  S.cur.fixedPrice = v;
+  S.cur.fixedCursor = 0;
+  render();
+}
+
+function fixedTake(i){
+  if(S.cur.fixedPrice > S.players[i].cash){ alert(`${S.players[i].name} 的钱不够，买不起`); return; }
+  S.cur.winner = i;
+  S.cur.price = S.cur.fixedPrice;
+  askAllIn();
+}
+
+function fixedPass(){
+  S.cur.fixedCursor++;
+  render();
+}
+
+function fixedNoSale(){
+  S.cur.winner = null;
+  askAllIn();
+}
+
+/* ---------- 蛙注 ---------- */
+function askAllIn(){
+  const c = S.cur;
+  if(c.winner === null || c.winner === undefined){ settlement(); return; }
+  const p = S.players[c.winner];
+  if(p.allinUsed){ settlement(); return; }
+  S.phase = 'allin';
+  render();
+}
+
+function renderAllIn(){
+  const c = S.cur, p = S.players[c.winner];
+  app.innerHTML = `
+  <div class="table">
+    <div class="stage">
+      <div class="stagehead">
+        <span class="tag act">蛙注一掷</span>
+        <span class="tag">成交价 ${c.price} 万</span>
+      </div>
+      <div class="stagegrid" style="grid-template-columns:1fr">
+        <div class="cardrow">${c.cards.map(card=>artCard(card,false)).join('')}</div>
+      </div>
+      <div class="clue ${c.cards[0].hint}">
+        <div class="k">鉴定线索</div>
+        <div class="t">「${c.cards[0].clue}」</div>
+      </div>
+      <div class="bidarea" style="text-align:center">${cashStrip()}
+        <div style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:900;color:var(--lime);letter-spacing:2px">
+          ${p.name}，要不要蛙注一掷？
+        </div>
+        <div style="font-size:13px;color:var(--dim);margin-top:10px;line-height:1.9">
+          押这批画是真品：押对 → 估值 <b style="color:var(--green)">×2</b>；押错 → 每张赝品额外罚 <b style="color:var(--red)">30 万</b>。<br>
+          每人全场只有一次。
+        </div>
+        <div class="actions" style="justify-content:center;margin-top:20px">
+          <button class="btn primary" onclick="doAllIn(true)">押上（蛙注）</button>
+          <button class="btn" onclick="doAllIn(false)">不押，正常翻牌</button>
+        </div>
+      </div>
+    </div>
+    ${playersPanel()}
+  </div>`;
+}
+
+function doAllIn(v){
+  S.cur.allinChoice = v;
+  settlement();
+}
+
+/* ---------- 结果 ---------- */
+function renderResult(){
+  const c = S.cur;
+  const realCount = c.cards.filter(x=>x.real).length;
+  const gain = c.results.reduce((a,b)=>a+b.v,0);
+  const allReal = realCount === c.cards.length;
+  const verdict = allReal ? '全部真迹' : (realCount===0 ? '全是赝品' : '真假掺半');
+  const cls = allReal ? 'real' : (realCount===0?'fake':'mix');
+  const stampColor = allReal ? 'var(--green)' : (realCount===0 ? 'var(--red)' : '#E8B04B');
+  const stampText = allReal ? '真' : (realCount===0 ? '赝' : '半');
+  const winnerName = S.players[c.winner].name;
+
+  app.innerHTML = `
+  <div class="table">
+    <div class="stage">
+      <div class="stagehead">
+        <span class="tag act">第 ${S.round} 回合 · 落槌</span>
+        <span class="tag">成交 ${c.paid} 万 · ${winnerName}</span>
+        ${c.allinChoice?`<span class="tag" style="color:var(--lime);border-color:rgba(169,227,75,.4)">蛙注一掷</span>`:''}
+      </div>
+      ${stageInner(c.cards, true)}
+      <div class="result" style="margin-top:20px">
+        <div class="stamp" style="color:${stampColor}">${stampText}</div>
+        <div class="verdict ${cls}">${verdict}</div>
+        <div class="sub">
+          ${c.cards.map((card,i)=>{
+            const r = c.results[i];
+            return `${card.t} · ${card.real?`真品估值 <b style="color:var(--green)">${r.v} 万</b>${card.allin?'（蛙注×2）':''}`:`赝品，归零`}`;
+          }).join('<br>')}
+        </div>
+        <div class="big">本回合入账：<span style="color:${gain>0?'var(--green)':'var(--red)'}">${gain}</span> 万
+          <span style="font-size:12.5px;color:var(--dim);font-weight:400">（花出去 ${c.paid} 万）</span></div>
+      </div>
+      <div class="actions" style="justify-content:center;margin-top:22px">
+        <button class="btn primary" onclick="roundUp()">${S.round>=S.rounds?'看最终结算':'进入下一回合'}</button>
+      </div>
+    </div>
+    ${playersPanel()}
+    ${logPanel()}
+  </div>`;
+}
+
+/* ---------- 终局 ---------- */
+function renderOver(){
+  const rows = S.players.map(p=>({p, s:scoreOf(p)})).sort((a,b)=>b.s.total - a.s.total);
+  const max = Math.max(...rows.map(r=>Math.max(r.s.total,1)));
+  app.innerHTML = `
+  <div class="table">
+    <div class="stage over">
+      <h2>落槌</h2>
+      <div style="font-size:13px;color:var(--dim);margin-top:8px">现金 + 真迹估值 + 审美加成，谁最高谁赢</div>
+      <div class="rank">
+        ${rows.map((r,idx)=>`
+          <div class="row ${idx===0?'win':''}">
+            <span class="no">${idx+1}</span>
+            <span class="nm">${r.p.name}</span>
+            <span class="bar"><i style="width:${Math.max(4,(r.s.total/max)*100)}%"></i></span>
+            <span class="sc">${r.s.total}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--dim);margin:-4px 0 8px 40px">
+            现金 ${money(r.s.cash)} · 画值 ${r.s.art}${r.s.bonus?` · 审美加成 +${r.s.bonus}`:''} · 藏品 ${r.p.coll.length} 件（真 ${r.p.coll.filter(c=>c.real).length}）
+          </div>`).join('')}
+      </div>
+      <div class="actions" style="justify-content:center;margin-top:26px">
+        <button class="btn primary" onclick="restart()">再来一局</button>
+      </div>
+    </div>
+    ${logPanel()}
+  </div>`;
+}
+
+/* 主渲染 */
+function render(){
+  topMeta();
+  if(!S){ renderStart(); return; }
+  if(S.phase==='choose') return renderChoose();
+  if(S.phase==='bid') return renderBid();
+  if(S.phase==='allin') return renderAllIn();
+  if(S.phase==='result') return renderResult();
+  if(S.phase==='over') return renderOver();
+}
+
+renderStart();
+</script>
+</body>
+</html>
